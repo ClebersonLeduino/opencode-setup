@@ -13,5 +13,5 @@ done
 mkdir -p "$HOME/.agents/skills"
 cp -r "$REPO/skills/." "$HOME/.agents/skills/"
 command -v node >/dev/null 2>&1 || pkg install -y nodejs
-npm install --no-audit --no-fund
+npm install --no-audit --no-fund || echo "AVISO: npm install falhou, rode manualmente"
 echo "Restaurado. Exporte GITHUB_TOKEN, FIRECRAWL_API_KEY e HARBOR_BASE_URL antes de abrir o opencode."

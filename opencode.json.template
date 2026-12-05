@@ -5,12 +5,12 @@
     "harbor": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "harbor (pool local)",
-      "options": { "baseURL": "{env:HARBOR_BASE_URL}" },
+      "options": { "baseURL": "http://127.0.0.1:8787/v1" },
       "models": {
-        "MODELO_1": { "name": "MODELO_1" },
-        "MODELO_2": { "name": "MODELO_2" },
-        "MODELO_3": { "name": "MODELO_3" },
-        "MODELO_4": { "name": "MODELO_4" }
+        "deepseek-v4.1-flash:free": {},
+        "mimo-v2.6-flash:free": {},
+        "muse-spark-1.3": {},
+        "muse-ember": {}
       }
     }
   },

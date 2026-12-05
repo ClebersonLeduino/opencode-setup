@@ -2,5 +2,5 @@
   "name": "opencode-setup",
   "private": true,
   "version": "1.0.0",
-  "dependencies": { "superpowers": "^7.0.2" }
+  "dependencies": { "superpowers": "github:obra/superpowers" }
 }
