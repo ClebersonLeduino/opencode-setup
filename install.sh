@@ -3,6 +3,7 @@ set -e
 REPO="$(cd "$(dirname "$0")" && pwd)"
 CFG="$HOME/.config/opencode"
 mkdir -p "$CFG"
+[ -f "$CFG/opencode.json" ] && cp "$CFG/opencode.json" "$CFG/opencode.json.bak-$(date +%Y%m%d-%H%M%S)"
 cp "$REPO/opencode.json.template" "$CFG/opencode.json"
 cp "$REPO/AGENTS.md" "$CFG/AGENTS.md"
 for d in skills commands agents; do
