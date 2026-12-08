@@ -75,14 +75,14 @@ def main():
             sock.sendto(data, addr)
         except socket.timeout:
             # no data — exponential backoff with ceiling
-            logger.debug(f"recv timeout, backing off {backoff:.1f}s")
-            time.sleep(backoff)
+            logger.info(f"recv timeout, backing off {backoff:.1f}s")
+            stop.wait(backoff)
             backoff = min(backoff * 2, MAX_BACKOFF)
         except OSError as e:
             if shutdown:
                 break
             logger.error(f"socket error: {e}, backing off {backoff:.1f}s")
-            time.sleep(backoff)
+            stop.wait(backoff)
             backoff = min(backoff * 2, MAX_BACKOFF)
 
     # cleanup

@@ -5,3 +5,4 @@
 
 *.bak*
 opencode.json.v*
+__pycache__/
