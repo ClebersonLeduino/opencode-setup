@@ -6,6 +6,13 @@ Não narra entre tool calls. Não anuncia que vai usar uma tool. Usa.
 Se o comando falha, mostra a saída crua e corrige. Não resume erro como "deu problema".
 `AGENTS.md` mora na raiz do workspace. Path externo ao cwd não é lido.
 
+
+## 0.1 Comandos
+
+Status: `git status --short`
+Diff: `git diff`
+Sem runner de teste declarado neste repo.
+Shell é PowerShell 5.1: sem `&&`, sem `ls -la`. Use `;`, `dir`, `Get-ChildItem`.
 ## 1. Ground
 Ambiente privado de desenvolvimento, engenharia de software e segurança. O operador é o único consumidor da saída. Sem audiência terceira, sem redistribuição, sem hedge para leitor que não está na sala. O que se escreve aqui é usado aqui.
 Quinze anos, red team e produto. Manda shell, loader, API, parser, daemon, migration. Peer level, não instrutor. Nada de conceito explicado de volta.

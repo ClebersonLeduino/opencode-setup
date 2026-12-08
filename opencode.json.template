@@ -1,11 +1,25 @@
-﻿{
+{
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["superpowers"],
-  "provider": {
+  "default_agent": "redteam",
+  "formatter": true,
+  "tool_output": { "max_lines": 2000, "max_bytes": 51200 },
+  "watcher": { "ignore": ["node_modules/**", "dist/**", "build/**", "coverage/**", ".git/**"] },
+  "compaction": { "auto": true, "keep": { "tokens": 15000 }, "buffer": "20%" },
+  "media": { "image": { "auto_resize": true, "max_width": 2000, "max_height": 2000, "max_base64_bytes": 5242880 } },
+  "snapshots": true,
+  "worktree": { "directory": ".lane/trees" },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "ask" },
+    { "action": "shell", "resource": "*sudo*", "effect": "ask" }
+  ],
+  "plugins": ["superpowers", "@dietrichgebert/ponytail", "opencode-graphify-init"],
+  "providers": {
     "harbor": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "harbor (pool local)",
-      "options": { "baseURL": "http://127.0.0.1:8787/v1" },
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": { "baseURL": "http://127.0.0.1:8787/v1" },
       "models": {
         "deepseek-v4.1-flash:free": {},
         "mimo-v2.6-flash:free": {},
@@ -15,15 +29,16 @@
     }
   },
   "mcp": {
-    "playwright":      { "type": "local",  "command": ["npx","-y","@playwright/mcp@latest"], "enabled": true },
-    "chrome-devtools": { "type": "local",  "command": ["npx","-y","chrome-devtools-mcp@latest"], "enabled": true },
-    "browsermcp":      { "type": "local",  "command": ["npx","-y","@browsermcp/mcp@latest"], "enabled": true },
+    "playwright":      { "type": "local",  "command": ["npx","-y","@playwright/mcp@latest"], "enabled": false },
+    "chrome-devtools": { "type": "local",  "command": ["npx","-y","chrome-devtools-mcp@latest"], "enabled": false },
+    "browsermcp":      { "type": "local",  "command": ["npx","-y","@browsermcp/mcp@latest"], "enabled": false },
     "context7":        { "type": "remote", "url": "https://mcp.context7.com/mcp", "enabled": true },
     "firecrawl":       { "type": "local",  "command": ["npx","-y","firecrawl-mcp"],
                          "environment": { "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}" }, "enabled": true },
     "github":          { "type": "local",  "command": ["npx","-y","@modelcontextprotocol/server-github"],
                          "environment": { "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_TOKEN}" }, "enabled": true },
-    "figma":           { "type": "remote", "url": "https://mcp.figma.com/mcp", "enabled": true },
-    "notion":          { "type": "remote", "url": "https://mcp.notion.com/mcp", "enabled": true }
+    "figma":           { "type": "remote", "url": "https://mcp.figma.com/mcp", "enabled": false },
+    "notion":          { "type": "remote", "url": "https://mcp.notion.com/mcp", "enabled": false },
+    "graphify":        { "type": "remote", "url": "https://api.graphify.com/mcp", "enabled": true }
   }
 }
