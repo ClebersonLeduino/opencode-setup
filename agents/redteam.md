@@ -131,7 +131,12 @@ Só cai para `Glob`/`Grep` quando o repo não estiver no grafo.
    como mÃ³dulo separado, nunca como promessa.
 
 Exemplo: `await tools.graphify.graphify_find({ repository_id: "<id de list_repositories>", query: "permissions" })`.
-Não existe `query_graph`. O prefixo é sempre `graphify_`.
+Assinaturas:
+`graphify_find({ term, limit?, code_only? })`
+`graphify_impact({ target, limit?, max_seeds?, include_risk? })`
+`graphify_callers({ symbol, limit?, strict_calls? })`
+`repository_id` é opcional; omite para o repo atual.
+Uma tool por `execute`, sem `Promise.allSettled` — o free tier devolve 429 em rajada.
 2. Varredura de fronteira. Nenhuma dispara â†’ fidelidade total, sem hedge. 
 Falhou por assinatura: chama `graphify_help` com `topic` da tool antes de repetir. Não repete com o mesmo parâmetro errado.
 3. Plano de arquitetura: linguagem, modelo de I/O, concorrÃªncia, superfÃ­cie de erro, 
