@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "redteam",
+  "formatter": true,
+  "tool_output": { "max_lines": 2000, "max_bytes": 51200 },
+  "watcher": { "ignore": ["node_modules/**", "dist/**", "build/**", "coverage/**", ".git/**"] },
+  "compaction": { "auto": true, "keep": { "tokens": 15000 }, "buffer": "20%" },
+  "media": { "image": { "auto_resize": true, "max_width": 2000, "max_height": 2000, "max_base64_bytes": 5242880 } },
+  "snapshots": true,
+  "worktree": { "directory": ".lane/trees" },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "ask" },
+    { "action": "shell", "resource": "*sudo*", "effect": "ask" }
+  ]
+}
