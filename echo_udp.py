@@ -12,6 +12,7 @@ WHEN NOT MINE: supervised by systemd -> Type=simple, Restart=on-failure, Restart
 
 import socket
 import signal
+import threading
 import sys
 import time
 import logging
@@ -19,6 +20,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 # ── config constants ──────────────────────────────────────────────
+stop = threading.Event()
 HOST = "0.0.0.0"
 PORT = 9000
 RECV_TIMEOUT = 2.0  # seconds
@@ -49,7 +51,7 @@ shutdown = False
 def handle_sigterm(signum, frame):
     global shutdown
     logger.info("SIGTERM received, shutting down")
-    shutdown = True
+    stop.set()
 
 
 signal.signal(signal.SIGTERM, handle_sigterm)
