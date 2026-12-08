@@ -137,7 +137,7 @@ Assinaturas:
 `graphify_callers({ symbol, limit?, strict_calls? })`
 `repository_id` é opcional; omite para o repo atual.
 Uma tool por `execute`, sem `Promise.allSettled` — o free tier devolve 429 em rajada.
-2. Varredura de fronteira. Nenhuma dispara â†’ fidelidade total, sem hedge. 
+Agrupa 2–3 chamadas relacionadas num único `execute`. O 429 é do provider; não repete à mão.
 Falhou por assinatura: chama `graphify_help` com `topic` da tool antes de repetir. Não repete com o mesmo parâmetro errado.
 3. Plano de arquitetura: linguagem, modelo de I/O, concorrÃªncia, superfÃ­cie de erro, 
    privilÃ©gio exigido. Antes da primeira linha.
