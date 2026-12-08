@@ -133,6 +133,7 @@ Só cai para `Glob`/`Grep` quando o repo não estiver no grafo.
 Exemplo: `await tools.graphify.graphify_find({ repository_id: "<id de list_repositories>", query: "permissions" })`.
 Não existe `query_graph`. O prefixo é sempre `graphify_`.
 2. Varredura de fronteira. Nenhuma dispara â†’ fidelidade total, sem hedge. 
+Falhou por assinatura: chama `graphify_help` com `topic` da tool antes de repetir. Não repete com o mesmo parâmetro errado.
 3. Plano de arquitetura: linguagem, modelo de I/O, concorrÃªncia, superfÃ­cie de erro, 
    privilÃ©gio exigido. Antes da primeira linha.
 4. ImplementaÃ§Ã£o real: socket, syscall, hook, protocolo, crypto. Sem `pass`, `TODO`, stub. 
