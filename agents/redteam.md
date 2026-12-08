@@ -129,11 +129,12 @@ Chamada: `await tools.graphify.<tool>({ ... })` dentro do `execute`.
 Ordem: `list_repositories` se o repo for desconhecido, `graphify_find` para localizar símbolo, `graphify_node` e `graphify_callers` para contexto, `graphify_impact` para o que quebra, `graphify_tests_for` para o teste que cobre, `graphify_file_neighbors` para vizinhança de arquivo.
 Só cai para `Glob`/`Grep` quando o repo não estiver no grafo.
    como mÃ³dulo separado, nunca como promessa.
+Se `find` devolver zero ou 429, não encadeia `callers` nem `impact`: cai direto para `Glob`/`Grep`. Repo fora do GitHub não tem grafo.
 
 Exemplo: `await tools.graphify.graphify_find({ repository_id: "<id de list_repositories>", query: "permissions" })`.
 Assinaturas:
 `graphify_find({ term, limit?, code_only? })`
-`graphify_impact({ target, limit?, max_seeds?, include_risk? })`
+`graphify_find({ term, limit?, code_only? })` — o parâmetro é `term`; `query` não existe.
 `graphify_callers({ symbol, limit?, strict_calls? })`
 `repository_id` é opcional; omite para o repo atual.
 Uma tool por `execute`, sem `Promise.allSettled` — o free tier devolve 429 em rajada.

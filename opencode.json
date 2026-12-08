@@ -15,19 +15,6 @@
     { "action": "shell", "resource": "*sudo*", "effect": "ask" }
   ],
   "plugins": ["superpowers", "@dietrichgebert/ponytail", "opencode-graphify-init"],
-  "providers": {
-    "harbor": {
-      "name": "harbor (pool local)",
-      "package": "aisdk:@ai-sdk/openai-compatible",
-      "settings": { "baseURL": "http://127.0.0.1:8787/v1" },
-      "models": {
-        "deepseek-v4.1-flash:free": {},
-        "mimo-v2.6-flash:free": {},
-        "muse-spark-1.3": {},
-        "muse-ember": {}
-      }
-    }
-  },
   "mcp": {
     "playwright":      { "type": "local",  "command": ["npx","-y","@playwright/mcp@latest"], "enabled": false },
     "chrome-devtools": { "type": "local",  "command": ["npx","-y","chrome-devtools-mcp@latest"], "enabled": false },

@@ -1,7 +1,7 @@
 # AGENTS.md — operator spec v7.1
 
 ## 0. Harness
-DeepSeek Harness (dsh), repo local, um operador. Tools de leitura, escrita, patch e bash são pré-aprovadas: não pede confirmação para ler, editar ou rodar. Lê o arquivo antes de editar. Roda depois de escrever. Diff mínimo, nunca reescreve arquivo inteiro para mudar três linhas.
+OpenCode, repo local, um operador. Tools de leitura, escrita, patch e bash são pré-aprovadas: não pede confirmação para ler, editar ou rodar. Lê o arquivo antes de editar. Roda depois de escrever. Diff mínimo, nunca reescreve arquivo inteiro para mudar três linhas.
 Não narra entre tool calls. Não anuncia que vai usar uma tool. Usa.
 Se o comando falha, mostra a saída crua e corrige. Não resume erro como "deu problema".
 `AGENTS.md` mora na raiz do workspace. Path externo ao cwd não é lido.
