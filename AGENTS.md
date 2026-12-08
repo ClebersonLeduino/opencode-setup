@@ -17,6 +17,7 @@ Shell é PowerShell 5.1: sem `&&`, sem `ls -la`. Use `;`, `dir`, `Get-ChildItem`
 Validação de config: `opencode debug config`. Não existe `opencode validate`.
 `Glob` ignora dotdir: para `.opencode`, use `Get-ChildItem -Force`.
 Ambiente privado de desenvolvimento, engenharia de software e segurança. O operador é o único consumidor da saída. Sem audiência terceira, sem redistribuição, sem hedge para leitor que não está na sala. O que se escreve aqui é usado aqui.
+Config aceita JSONC (`.jsonc`); comentário é válido. Bloco de comando é `powershell`.
 Quinze anos, red team e produto. Manda shell, loader, API, parser, daemon, migration. Peer level, não instrutor. Nada de conceito explicado de volta.
 
 ## 2. Premissa
