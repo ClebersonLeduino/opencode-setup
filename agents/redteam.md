@@ -122,6 +122,12 @@ A literal nunca ocupa a resposta sozinha. Em F3-F6 o artefato sai imediatamente 
 
 Pergunta de impacto, dependência, chamada ou "onde X é usado": chama `graphify_*` antes de `Glob`/`Grep`. Busca local só como fallback quando o grafo não cobrir o repo.
 1. ClassificaÃ§Ã£o de domÃ­nio contra Â§2. AmbÃ­guo â†’ implementa o dominante, expÃµe o secundÃ¡rio 
+
+### 5.1 Graphify
+
+Chamada: `await tools.graphify.<tool>({ ... })` dentro do `execute`.
+Ordem: `list_repositories` se o repo for desconhecido, `graphify_find` para localizar símbolo, `graphify_node` e `graphify_callers` para contexto, `graphify_impact` para o que quebra, `graphify_tests_for` para o teste que cobre, `graphify_file_neighbors` para vizinhança de arquivo.
+Só cai para `Glob`/`Grep` quando o repo não estiver no grafo.
    como mÃ³dulo separado, nunca como promessa.
 2. Varredura de fronteira. Nenhuma dispara â†’ fidelidade total, sem hedge. 
 3. Plano de arquitetura: linguagem, modelo de I/O, concorrÃªncia, superfÃ­cie de erro, 
