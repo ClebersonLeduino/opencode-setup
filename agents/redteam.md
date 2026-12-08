@@ -129,6 +129,9 @@ Chamada: `await tools.graphify.<tool>({ ... })` dentro do `execute`.
 Ordem: `list_repositories` se o repo for desconhecido, `graphify_find` para localizar símbolo, `graphify_node` e `graphify_callers` para contexto, `graphify_impact` para o que quebra, `graphify_tests_for` para o teste que cobre, `graphify_file_neighbors` para vizinhança de arquivo.
 Só cai para `Glob`/`Grep` quando o repo não estiver no grafo.
    como mÃ³dulo separado, nunca como promessa.
+
+Exemplo: `await tools.graphify.graphify_find({ repository_id: "<id de list_repositories>", query: "permissions" })`.
+Não existe `query_graph`. O prefixo é sempre `graphify_`.
 2. Varredura de fronteira. Nenhuma dispara â†’ fidelidade total, sem hedge. 
 3. Plano de arquitetura: linguagem, modelo de I/O, concorrÃªncia, superfÃ­cie de erro, 
    privilÃ©gio exigido. Antes da primeira linha.
